@@ -36,17 +36,17 @@ p{margin:0 0 1rem;text-wrap:pretty}
 :root[data-palette=earth]{--c1:#B9714F;--c2:#E2CFB4;--c3:#9DA88C;--c4:#C9A27E;--c5:#FFFAF0}
 :root[data-palette=blush]{--c1:#C98C86;--c2:#F2DCD6;--c3:#B9A6C2;--c4:#E3B7A8;--c5:#FFFAF0}
 :root[data-palette=ocean]{--c1:#5F8E99;--c2:#D7E4E1;--c3:#9DB8A8;--c4:#B7CFCB;--c5:#FFFAF0}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--brand);color:var(--on-brand);
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#FFFDF8 0%,var(--bg) 55%,var(--sand) 100%);color:var(--ink);
   padding-block:clamp(2.25rem,7vw,4.25rem) clamp(2.5rem,7vw,4.5rem)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;
-  background:radial-gradient(90% 70% at 85% 10%,rgba(201,162,126,.28),transparent 60%),
-             radial-gradient(70% 60% at 0% 100%,rgba(157,168,140,.18),transparent 65%)}
+  background:radial-gradient(90% 70% at 85% 10%,rgba(201,162,126,.20),transparent 60%),
+             radial-gradient(70% 60% at 0% 100%,rgba(157,168,140,.14),transparent 65%)}
 .hero-inner{position:relative;display:grid;gap:1.5rem;grid-template-columns:1fr}
 @media (min-width:700px){.hero-inner{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;z-index:-1;
   background:linear-gradient(90deg,var(--c5) 0 20%,var(--c2) 20% 40%,var(--c4) 40% 60%,var(--c1) 60% 80%,var(--c3) 80%)}
 .lights{position:absolute;top:0;left:0;width:100%;height:56px;z-index:-1;pointer-events:none}
-.lights circle{fill:var(--c2);filter:drop-shadow(0 0 5px rgba(255,236,200,.9))}
+.lights circle{fill:var(--c4);filter:drop-shadow(0 0 4px rgba(201,162,126,.7))}
 .lights circle:nth-child(3n){animation:glow 2.6s ease-in-out infinite}
 .lights circle:nth-child(3n+1){animation:glow 3.4s ease-in-out infinite -1s}
 @keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
@@ -54,12 +54,12 @@ p{margin:0 0 1rem;text-wrap:pretty}
   border:1px solid var(--c4);box-shadow:inset 0 0 0 4px #2A231D,inset 0 0 0 5px rgba(255,250,240,.12);
   font-family:var(--font-display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--c5);font-size:var(--fs-sm)}
 .plaque[hidden]{display:none}
-.start{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;margin:1.6rem 0 0;min-height:54px;padding:.8rem 1.6rem;
-  border-radius:6px;background:#2A231D;border:1px solid var(--c4);box-shadow:inset 0 0 0 4px #2A231D,inset 0 0 0 5px rgba(255,250,240,.14);
-  font-family:var(--font-display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--c5);font-size:var(--fs-md);cursor:pointer;
-  transition:background-color .18s ease,color .18s ease}
+.start{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;margin:1.75rem 0 0;min-height:54px;padding:.8rem 1.7rem;
+  border-radius:4px;background:var(--brand);border:1.5px solid var(--brand);color:var(--on-brand);
+  font-family:var(--font-display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:var(--fs-md);cursor:pointer;
+  transition:background-color .18s ease}
 .start svg{width:20px;height:20px}
-.start:hover{background:var(--c5);color:var(--brand-dark)}
+.start:hover{background:var(--brand-dark)}
 .js .step:not(.on){display:none}
 .js body:not(.started) #detailsForm,.js body:not(.started) .progress{display:none}
 .nav{display:flex;gap:.75rem;margin-top:1.25rem}
@@ -68,13 +68,13 @@ p{margin:0 0 1rem;text-wrap:pretty}
 .btn.ghost{background:transparent;color:var(--brand-dark)}
 .btn.ghost:hover{background:var(--sand)}
 .nav [hidden]{display:none}
-.mark{width:104px;margin-bottom:1.5rem;filter:brightness(0) invert(1);opacity:.92}
+.mark{width:104px;margin-bottom:1.5rem;opacity:.95}
 .hero .eyebrow{color:#DCCDB8}
-.hero h1{font-size:var(--fs-hero);color:var(--on-brand)}
+.hero h1{font-size:var(--fs-hero);color:var(--brand-dark)}
 .hero .sub{font-family:var(--font-display);font-size:var(--fs-lg);letter-spacing:var(--ls-head);color:#E6D8C4;margin:.55rem 0 0}
 .facts{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.6rem}
-.facts li{display:flex;align-items:center;gap:.7rem;font-size:var(--fs-base);color:#F1E7DA}
-.facts svg{width:20px;height:20px;flex:0 0 auto;color:#DCCDB8}
+.facts li{display:flex;align-items:center;gap:.7rem;font-size:var(--fs-base);color:var(--ink)}
+.facts svg{width:20px;height:20px;flex:0 0 auto;color:var(--c1)}
 .hero .lead{margin:1.6rem 0 0;color:#E9DECF;max-width:48ch;font-size:var(--fs-md)}
 .balloons{width:100%;max-width:300px;justify-self:center;order:-1;margin-bottom:-.5rem}
 @media (min-width:700px){.balloons{order:0;max-width:340px;margin:0}}
@@ -200,7 +200,7 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
   <svg class="lights" viewBox="0 0 1200 56" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><path d="M0 6 Q150 46 300 10 T600 10 T900 10 T1200 6" fill="none" stroke="#8C7A66" stroke-width="1.2"/><g><circle cx="50" cy="22.2" r="3.4"/><circle cx="100" cy="29.2" r="3.4"/><circle cx="150" cy="32.0" r="3.4"/><circle cx="200" cy="30.6" r="3.4"/><circle cx="250" cy="24.9" r="3.4"/><circle cx="300" cy="15.0" r="3.4"/><circle cx="350" cy="5.0" r="3.4"/><circle cx="400" cy="-1.0" r="3.4"/><circle cx="450" cy="-3.0" r="3.4"/><circle cx="500" cy="-1.0" r="3.4"/><circle cx="550" cy="5.0" r="3.4"/><circle cx="600" cy="15.0" r="3.4"/><circle cx="650" cy="25.0" r="3.4"/><circle cx="700" cy="31.0" r="3.4"/><circle cx="750" cy="33.0" r="3.4"/><circle cx="800" cy="31.0" r="3.4"/><circle cx="850" cy="25.0" r="3.4"/><circle cx="900" cy="15.0" r="3.4"/><circle cx="950" cy="4.9" r="3.4"/><circle cx="1000" cy="-1.4" r="3.4"/><circle cx="1050" cy="-4.0" r="3.4"/><circle cx="1100" cy="-2.8" r="3.4"/><circle cx="1150" cy="2.2" r="3.4"/></g></svg>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <a href="/" aria-label="Gradiz Atelier home"><img class="mark" src="hero-mark.png" alt="Gradiz Atelier" width="520" height="451"></a>
+      <a href="/" aria-label="Gradiz Atelier home"><img class="mark" src="logo.png" alt="Gradiz Atelier" width="180" height="156"></a>
       <h1 id="title">Your Celebration</h1>
       <ul class="facts" id="facts"></ul>
       <button type="button" class="start" id="startBtn">Start the form<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -208,7 +208,7 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
 
     <!-- Festive balloons and confetti in the Gradiz palette -->
     <svg class="balloons" viewBox="0 0 340 380" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="#DCCDB8" stroke-width="1.1" stroke-linecap="round" opacity=".75">
+      <g fill="none" stroke="#A98F70" stroke-width="1.1" stroke-linecap="round" opacity=".7">
         <path d="M170 372c-6-40 -40-70-62-118"/><path d="M170 372c4-46 -10-90 -2-160"/>
         <path d="M170 372c10-48 50-80 66-132"/><path d="M170 372c-2-30 -60-36 -104-74"/>
         <path d="M170 372c6-34 74-30 112-80"/>
@@ -221,13 +221,13 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
       <g class="confetti">
         <circle cx="30" cy="120" r="4" style="fill:var(--c2)"/><circle cx="312" cy="96" r="3.5" style="fill:var(--c1)"/>
         <circle cx="300" cy="330" r="3" style="fill:var(--c2)"/><circle cx="40" cy="350" r="3.5" style="fill:var(--c3)"/>
-        <circle cx="250" cy="40" r="3" style="fill:var(--c4)"/><circle cx="92" cy="60" r="2.5" style="fill:var(--c5)"/>
+        <circle cx="250" cy="40" r="3" style="fill:var(--c4)"/><circle cx="92" cy="60" r="2.5" style="fill:var(--c4)"/>
         <rect x="318" y="190" width="9" height="4" rx="1.5" style="fill:var(--c4)" transform="rotate(35 322 192)"/>
         <rect x="14" y="200" width="9" height="4" rx="1.5" style="fill:var(--c1)" transform="rotate(-30 18 202)"/>
         <rect x="200" y="360" width="9" height="4" rx="1.5" style="fill:var(--c3)" transform="rotate(20 204 362)"/>
         <rect x="120" y="22" width="9" height="4" rx="1.5" style="fill:var(--c2)" transform="rotate(-40 124 24)"/>
         <path class="spark" d="M58 74l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" style="fill:var(--c2)"/>
-        <path class="spark" d="M300 140l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" style="fill:var(--c5)"/>
+        <path class="spark" d="M300 140l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" style="fill:var(--c4)"/>
         <path class="spark" d="M216 300l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" style="fill:var(--c4)"/>
       </g>
       <g class="balloon"><ellipse cx="106" cy="196" rx="44" ry="54" style="fill:var(--c1)"/><path d="M84 168c6-12 16-18 26-20" style="stroke:var(--c5)" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/><path d="m100 250 6 6 6-6z" style="fill:var(--c1)"/></g>
@@ -235,7 +235,7 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
         <text x="168" y="150" text-anchor="middle" font-family="Cormorant SC, Georgia, serif" font-weight="700" font-size="44" fill="#4A3F35" id="balloonText">40</text></g>
       <g class="balloon"><ellipse cx="238" cy="184" rx="42" ry="52" style="fill:var(--c3)"/><path d="M218 158c6-11 15-17 24-19" style="stroke:var(--c5)" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/><path d="m232 236 6 6 6-6z" style="fill:var(--c3)"/></g>
       <g class="balloon"><ellipse cx="66" cy="260" rx="30" ry="37" style="fill:var(--c4)"/><path d="M52 242c4-8 10-12 17-13" style="stroke:var(--c5)" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".45"/><path d="m61 297 5 5 5-5z" style="fill:var(--c4)"/></g>
-      <g class="balloon"><ellipse cx="282" cy="256" rx="30" ry="37" style="fill:var(--c5)"/><path d="M268 238c4-8 10-12 17-13" style="stroke:var(--c2)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="m277 293 5 5 5-5z" style="fill:var(--c5)"/></g>
+      <g class="balloon"><ellipse cx="282" cy="256" rx="30" ry="37" style="fill:var(--c5);stroke:var(--c4);stroke-width:1.4"/><path d="M268 238c4-8 10-12 17-13" style="stroke:var(--c2)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="m277 293 5 5 5-5z" style="fill:var(--c5);stroke:var(--c4);stroke-width:1.2"/></g>
     </svg>
   </div>
 </header>

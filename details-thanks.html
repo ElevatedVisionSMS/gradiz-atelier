@@ -11,24 +11,24 @@
 :root{--brand:#4A3F35;--brand-dark:#332B23;--on-brand:#FFFAF0;--ink:#2E2620;--muted:#6B5E52;--line:#DED2C1;
   --font-display:"Cormorant SC",Georgia,serif;--font-body:Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#FFFDF8,#FFFAF0 55%,#F3E9DC);color:var(--ink);
   font:1.0625rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased;padding:2rem 1.25rem}
 .card{max-width:520px;text-align:center}
-.mark{width:96px;margin:0 auto 1.6rem;filter:brightness(0) invert(1);opacity:.92;display:block}
-.ring{width:64px;height:64px;margin:0 auto 1.25rem;border-radius:50%;border:1.5px solid #DCCDB8;display:grid;place-items:center;color:#DCCDB8}
-h1{font-family:var(--font-display);font-weight:600;letter-spacing:.03em;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0 0 .75rem}
-p{margin:0 0 1rem;color:#E9DECF}
+.mark{width:96px;margin:0 auto 1.6rem;display:block}
+.ring{width:64px;height:64px;margin:0 auto 1.25rem;border-radius:50%;border:1.5px solid #C9A27E;display:grid;place-items:center;color:#B9714F}
+h1{color:var(--brand-dark);font-family:var(--font-display);font-weight:600;letter-spacing:.03em;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0 0 .75rem}
+p{margin:0 0 1rem;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.85rem 1.9rem;margin-top:.75rem;
   font-family:var(--font-display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
-  border:1.5px solid rgba(255,250,240,.65);border-radius:4px;color:var(--on-brand)}
-.btn:hover{background:var(--on-brand);color:var(--brand-dark)}
-.foot{margin-top:2rem;font-size:.9rem;color:#CDBEAB}
-.foot a{color:#F1E7DA}
+  border:1.5px solid var(--brand);border-radius:4px;background:var(--brand);color:var(--on-brand)}
+.btn:hover{background:var(--brand-dark)}
+.foot{margin-top:2rem;font-size:.9rem;color:var(--muted)}
+.foot a{color:var(--brand-dark)}
 </style>
 </head>
 <body>
 <main class="card">
-  <img class="mark" src="hero-mark.png" alt="Gradiz Atelier" width="520" height="451">
+  <img class="mark" src="logo.png" alt="Gradiz Atelier" width="180" height="156">
   <div class="ring"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
   <h1>Thank you</h1>
   <p>Your details are on their way to Jasmine. She is already picturing your celebration and will be in touch with your personalized proposal.</p>
