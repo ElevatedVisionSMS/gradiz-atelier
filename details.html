@@ -122,6 +122,9 @@ fieldset.step{border:1px solid var(--line);border-top:3px solid var(--c2);border
   box-shadow:inset 0 0 0 3px var(--brand)}
 .chip input:focus-visible + span{outline:3px solid var(--terracotta);outline-offset:2px}
 .chips.stack{flex-direction:column;align-items:stretch}
+.chip .t{font-style:normal}
+.chip .t b{font-weight:700}
+.chip input:checked + span .t b{color:var(--on-brand)}
 .chips.stack .chip span{border-radius:var(--radius);width:100%;justify-content:flex-start}
 .row{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
 @media (min-width:560px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -266,11 +269,11 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
     <div class="q" role="radiogroup" aria-labelledby="lStyle">
       <span class="label" id="lStyle">How would you love dinner served?</span>
       <div class="chips stack">
-        <label class="chip"><input type="radio" name="Dinner style" value="Plated, served dinner"><span>Plated, served dinner</span></label>
-        <label class="chip"><input type="radio" name="Dinner style" value="Family-style shared platters"><span>Family-style shared platters</span></label>
-        <label class="chip"><input type="radio" name="Dinner style" value="Elevated grazing spread with heartier bites"><span>Elevated grazing spread with heartier bites</span></label>
-        <label class="chip"><input type="radio" name="Dinner style" value="Individually boxed gourmet dinners"><span>Individually boxed gourmet dinners</span></label>
-        <label class="chip"><input type="radio" name="Dinner style" value="Help me decide"><span>Help me decide</span></label>
+        <label class="chip"><input type="radio" name="Dinner style" value="Plated, served dinner"><span><i class="t"><b>Plated</b>, served dinner</i></span></label>
+        <label class="chip"><input type="radio" name="Dinner style" value="Family-style shared platters"><span><i class="t"><b>Family-style</b> shared platters</i></span></label>
+        <label class="chip"><input type="radio" name="Dinner style" value="Elevated grazing spread with heartier bites"><span><i class="t"><b>Elevated grazing spread</b> with heartier bites</i></span></label>
+        <label class="chip"><input type="radio" name="Dinner style" value="Individually boxed gourmet dinners"><span><i class="t"><b>Individually boxed</b> gourmet dinners</i></span></label>
+        <label class="chip"><input type="radio" name="Dinner style" value="Help me decide"><span><i class="t"><b>Help me decide</b></i></span></label>
       </div>
     </div>
     <div class="q" role="group" aria-labelledby="lCuisine">
@@ -307,10 +310,10 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
     <div class="q" role="radiogroup" aria-labelledby="lCake">
       <span class="label" id="lCake">Which feels most like you?</span>
       <div class="chips stack">
-        <label class="chip"><input type="radio" name="Cake style" value="A statement cake for the table"><span>A statement cake for the table</span></label>
-        <label class="chip"><input type="radio" name="Cake style" value="A smaller cake with mini desserts"><span>A smaller cake with mini desserts</span></label>
-        <label class="chip"><input type="radio" name="Cake style" value="Mini desserts only"><span>Mini desserts only</span></label>
-        <label class="chip"><input type="radio" name="Cake style" value="No cake, thank you"><span>No cake, thank you</span></label>
+        <label class="chip"><input type="radio" name="Cake style" value="A statement cake for the table"><span><i class="t"><b>A statement cake</b> for the table</i></span></label>
+        <label class="chip"><input type="radio" name="Cake style" value="A smaller cake with mini desserts"><span><i class="t"><b>A smaller cake</b> with mini desserts</i></span></label>
+        <label class="chip"><input type="radio" name="Cake style" value="Mini desserts only"><span><i class="t"><b>Mini desserts</b> only</i></span></label>
+        <label class="chip"><input type="radio" name="Cake style" value="No cake, thank you"><span><i class="t"><b>No cake</b>, thank you</i></span></label>
       </div>
     </div>
     <div class="q" role="group" aria-labelledby="lFlavor">
@@ -342,11 +345,11 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
       </div>
     </div>
     <div class="q" role="radiogroup" aria-labelledby="lService">
-      <span class="label" id="lService">How hands-off would you like the evening?</span>
+      <span class="label" id="lService">How would you like the evening to feel?</span>
       <div class="chips stack">
-        <label class="chip"><input type="radio" name="Service" value="A dedicated server for the evening"><span>A dedicated server for the evening</span></label>
-        <label class="chip"><input type="radio" name="Service" value="A beautiful spread we enjoy at our own pace"><span>A beautiful spread we enjoy at our own pace</span></label>
-        <label class="chip"><input type="radio" name="Service" value="Help me decide"><span>Help me decide</span></label>
+        <label class="chip"><input type="radio" name="Evening feel" value="Fully hosted, with a server on site to serve, refill drinks and tidy up as we go"><span><i class="t"><b>Fully hosted</b>, with a server on site to serve, refill drinks and tidy up as we go</i></span></label>
+        <label class="chip"><input type="radio" name="Evening feel" value="Intimate and private, with everything set and ready, then just the photographer on site taking candid photos"><span><i class="t"><b>Intimate and private</b>, with everything set and ready, then just the photographer on site taking candid photos</i></span></label>
+        <label class="chip"><input type="radio" name="Evening feel" value="Help me decide"><span><i class="t"><b>Help me decide</b></i></span></label>
       </div>
     </div>
   </fieldset>
@@ -357,9 +360,9 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
     <div class="q" role="radiogroup" aria-labelledby="lPhoto">
       <span class="label" id="lPhoto">How much would you like captured?</span>
       <div class="chips stack">
-        <label class="chip"><input type="radio" name="Photography" value="The whole celebration"><span>The whole celebration</span></label>
-        <label class="chip"><input type="radio" name="Photography" value="A focused session at sunset and the cake moment"><span>A focused session at sunset and the cake moment</span></label>
-        <label class="chip"><input type="radio" name="Photography" value="Help me decide"><span>Help me decide</span></label>
+        <label class="chip"><input type="radio" name="Photography" value="The whole celebration"><span><i class="t"><b>The whole celebration</b></i></span></label>
+        <label class="chip"><input type="radio" name="Photography" value="A focused session at sunset and the cake moment"><span><i class="t"><b>A focused session</b> at sunset and the cake moment</i></span></label>
+        <label class="chip"><input type="radio" name="Photography" value="Help me decide"><span><i class="t"><b>Help me decide</b></i></span></label>
       </div>
     </div>
     <div class="q"><label class="f" for="fShots">Must-have moments <small>(optional)</small></label>
