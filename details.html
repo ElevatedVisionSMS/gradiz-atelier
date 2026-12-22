@@ -266,15 +266,14 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
 </div>
 
 <main class="wrap">
-<form id="detailsForm" action="https://formsubmit.co/gradizatelier@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+<form id="detailsForm" method="POST" novalidate>
 
   <!-- 1 ABOUT -->
   <fieldset class="step" data-step id="aboutStep">
     <h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span id="aboutTitle">About you</span></h2>
-    <p class="hint">Only your name and email are needed. Everything else can be skipped.</p>
+    <p class="hint">Only your name is needed. Everything else can be skipped.</p>
     <div class="row q">
       <div id="wName"><label class="f" for="fName">Your name</label><input type="text" id="fName" name="Name" autocomplete="name" required><p class="err" id="eName"></p></div>
-      <div id="wEmail"><label class="f" for="fEmail" id="lEmail">Email</label><input type="email" id="fEmail" name="email" autocomplete="email" required><p class="err" id="eEmail"></p></div>
       <div id="wDate"><label class="f" for="fDate">Celebration date</label><input type="date" id="fDate" name="Event date"></div>
       <div id="wGuests"><label class="f" for="fGuests">Number of guests</label><input type="text" id="fGuests" name="Guests" inputmode="numeric" placeholder="For example, 8"></div>
     </div>
@@ -329,19 +328,9 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
       <span class="label" id="lCake">Which feels most like you?</span>
       <div class="chips stack">
         <label class="chip"><input type="radio" name="Cake style" value="Statement cake, later cut into slices for guests"><span><i class="t"><b>Statement cake</b>, later cut into slices for guests</i></span></label>
-        <label class="chip"><input type="radio" name="Cake style" value="Personal cake with mini desserts"><span><i class="t"><b>Personal cake with mini desserts</b>, such as cupcakes, brownies, cookies</i></span></label>
+        <label class="chip"><input type="radio" name="Cake style" value="Personal cake with mini desserts"><span><i class="t"><b>Personal cake with mini desserts</b>, such as cupcakes and macarons</i></span></label>
         <label class="chip"><input type="radio" name="Cake style" value="Mini desserts only"><span><i class="t"><b>Mini desserts</b> only</i></span></label>
         <label class="chip"><input type="radio" name="Cake style" value="No cake, thank you"><span><i class="t"><b>No cake</b>, thank you</i></span></label>
-      </div>
-      <div class="follow" id="fuMini" hidden>
-        <span class="label sm">Which mini desserts? <small>(pick any)</small></span>
-        <div class="chips" data-group="Mini desserts">
-          <label class="chip"><input type="checkbox" value="Cupcakes"><span>Cupcakes</span></label>
-          <label class="chip"><input type="checkbox" value="Brownies"><span>Brownies</span></label>
-          <label class="chip"><input type="checkbox" value="Cookies"><span>Cookies</span></label>
-          <label class="chip"><input type="checkbox" value="Mini tres leches"><span>Mini tres leches</span></label>
-          <label class="chip"><input type="checkbox" value="Mini flan"><span>Mini flan</span></label>
-        </div>
       </div>
     </div>
     <div class="q" role="group" aria-labelledby="lFlavor">
@@ -365,27 +354,9 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
         <label class="chip"><input type="checkbox" value="Alcohol-free sparkling"><span>Alcohol-free sparkling</span></label>
         <label class="chip"><input type="checkbox" value="Mocktails"><span>Mocktails</span></label>
         <label class="chip"><input type="checkbox" value="Fresh-pressed juices"><span>Fresh-pressed juices</span></label>
+        <label class="chip"><input type="checkbox" value="Fruit-infused water"><span>Fruit-infused water</span></label>
         <label class="chip"><input type="checkbox" value="Iced tea"><span>Iced tea</span></label>
         <label class="chip"><input type="checkbox" value="Lemonade"><span>Lemonade</span></label>
-      </div>
-      <div class="follow" id="fuJuices" hidden>
-        <span class="label sm">Which juices?</span>
-        <div class="chips" data-group="Juices">
-          <label class="chip"><input type="checkbox" value="Orange"><span>Orange</span></label>
-          <label class="chip"><input type="checkbox" value="Cranberry"><span>Cranberry</span></label>
-          <label class="chip"><input type="checkbox" value="Pineapple"><span>Pineapple</span></label>
-          <label class="chip"><input type="checkbox" value="Apple"><span>Apple</span></label>
-        </div>
-        <input type="text" class="other" id="fJuiceOther" aria-label="Another juice" placeholder="Another juice?">
-      </div>
-      <div class="follow" id="fuMocktails" hidden>
-        <span class="label sm">Which mocktails?</span>
-        <div class="chips" data-group="Mocktails">
-          <label class="chip"><input type="checkbox" value="Shirley Temple"><span>Shirley Temple</span></label>
-          <label class="chip"><input type="checkbox" value="Virgin mojito"><span>Virgin mojito</span></label>
-          <label class="chip"><input type="checkbox" value="Sparkling berry spritzer"><span>Sparkling berry spritzer</span></label>
-        </div>
-        <input type="text" class="other" id="fMocktailOther" aria-label="Another mocktail" placeholder="Another mocktail?">
       </div>
     </div>
     <div class="q" role="radiogroup" aria-labelledby="lService">
@@ -472,6 +443,9 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
       <input type="text" id="fHotel" name="Hotel or stay" placeholder="Hotel or rental name"></div>
     <div class="q"><label class="f" for="fMore">Anything else on your heart? <small>(optional)</small></label>
       <textarea id="fMore" name="Anything else" placeholder="A theme, a surprise, a special guest, a song..."></textarea></div>
+    <div class="q"><label class="f" for="fEmail">Your email</label>
+      <p class="hint">So we can reply to you directly.</p>
+      <input type="email" id="fEmail" name="email" autocomplete="email" inputmode="email" required><p class="err" id="eEmail"></p></div>
   </fieldset>
 
   <!-- Hidden fields filled on send -->
@@ -482,14 +456,9 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
   <input type="hidden" name="Dietary needs" id="hDietary">
   <input type="hidden" name="Cake flavors" id="hFlavors">
   <input type="hidden" name="Drinks" id="hDrinks">
-  <input type="hidden" name="Juices" id="hJuices">
-  <input type="hidden" name="Mocktails" id="hMocktails">
-  <input type="hidden" name="Mini desserts" id="hMini">
   <input type="hidden" name="Extra touches" id="hExtras">
+  <input type="hidden" name="_replyto" id="hReplyto">
   <input type="hidden" name="_subject" id="hSubject" value="Celebration details from gradizatelier.com">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://gradizatelier.com/details-thanks.html">
   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
   <div class="nav">
@@ -497,7 +466,7 @@ input:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--bra
     <button class="btn" type="button" id="nextBtn">Next<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     <button class="btn" type="submit" id="sendBtn" hidden>Send my details</button>
   </div>
-  <p class="small" id="sendNote" hidden>Your answers go straight to Jasmine. Prefer to chat? Simply reply to our email instead.</p>
+  <p class="small" id="sendNote" hidden><span id="sendNoteText">Your answers go straight to Jasmine. Prefer to chat? Simply reply to our email instead.</span></p>
 </form>
 </main>
 
@@ -545,7 +514,7 @@ if (nice){ $('#fDate').value = date; $('#wDate').hidden = true; }
 if (guests){ $('#fGuests').value = guests; $('#wGuests').hidden = true; }
 /* With the client's name in the link, skip the About section and go straight to the questions */
 const known = !!name;
-if (known){ const ab = $('#aboutStep'); ab.hidden = true; ab.removeAttribute('data-step'); $('#fEmail').disabled = true; }
+if (known){ const ab = $('#aboutStep'); ab.hidden = true; ab.removeAttribute('data-step'); }
 $('#hOccasion').value = [occ, sub].filter(Boolean).join(', ');
 $('#hTime').value = time; $('#hLocation').value = loc;
 if (name){ const mt = `with \u201C${$('#title').textContent}\u201D`; $('#mirrorText').textContent = mt; $('#cMirror').value = `Personalized selfie mirror ${mt}`; }
@@ -555,10 +524,9 @@ const steps = [...document.querySelectorAll('[data-step]')];
 let cur = 0;
 const aboutOk = () => {
   if (known || steps[cur] !== $('#aboutStep')) return true;
-  const n = $('#fName').value.trim(), em = $('#fEmail').value.trim();
+  const n = $('#fName').value.trim();
   $('#eName').textContent = n ? '' : 'Add your name so we know it is you.';
-  $('#eEmail').textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? '' : 'Add an email address so Jasmine can reply.';
-  return n && !$('#eEmail').textContent;
+  return !!n;
 };
 const show = i => {
   cur = Math.max(0, Math.min(i, steps.length - 1));
@@ -597,20 +565,6 @@ diet.addEventListener('change', e => {
   if (e.target.value === 'None' && e.target.checked) boxes.forEach(b => { if (b !== e.target) b.checked = false; });
   else if (e.target.checked) boxes.find(b => b.value === 'None').checked = false;
 });
-
-/* Follow-up drink choices appear when juices or mocktails are ticked */
-const drinks = document.querySelector('[data-group="Drinks"]');
-const follow = () => {
-  const on = v => drinks.querySelector(`input[value="${v}"]`).checked;
-  $('#fuJuices').hidden = !on('Fresh-pressed juices');
-  $('#fuMocktails').hidden = !on('Mocktails');
-};
-drinks.addEventListener('change', follow); follow();
-const miniFollow = () => {
-  const v = document.querySelector('input[name="Cake style"]:checked')?.value || '';
-  $('#fuMini').hidden = !/mini desserts/i.test(v);
-};
-document.querySelectorAll('input[name="Cake style"]').forEach(r => r.addEventListener('change', miniFollow)); miniFollow();
 
 /* ---- Photos: up to 3, resized in the browser so they stay well under the 10 MB limit ---- */
 const MAX = 3, picked = [];
@@ -664,30 +618,82 @@ const joinGroup = (g, otherSel, sep = ', ') => {
   const o = otherSel && $(otherSel).value.trim(); if (o) vals.push(o);
   return vals.join(sep);
 };
-$('#detailsForm').addEventListener('submit', e => {
+/* Keep a copy of what was sent, so a later resend only carries the changes */
+const SENT = 'ga-sent:' + location.pathname + location.search;
+const readSent = () => { try { return JSON.parse(localStorage.getItem(SENT) || 'null'); } catch(_){ return null; } };
+if (readSent()){
+  $('#sendBtn').textContent = 'Send my updates';
+  $('#sendNoteText').textContent = 'You already sent your details. Change anything you like, and we will send Jasmine only what changed.';
+}
+const form = $('#detailsForm');
+let undo = () => {};
+window.GA_RESTORE = () => { undo(); undo = () => {}; };
+form.addEventListener('submit', e => {
   e.preventDefault();
   if (cur < steps.length - 1){ if (aboutOk()) go(cur + 1); return; }
   const n = $('#fName').value.trim(), em = $('#fEmail').value.trim();
-  if (!known){
-    $('#eName').textContent = n ? '' : 'Add your name so we know it is you.';
-    $('#eEmail').textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? '' : 'Add an email address so Jasmine can reply.';
-  }
-  if (!known && (!n || $('#eEmail').textContent)){ go(steps.indexOf($('#aboutStep'))); return; }
+  if (!n){ $('#eName').textContent = 'Add your name so we know it is you.'; go(steps.indexOf($('#aboutStep'))); return; }
+  $('#eEmail').textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) ? '' : 'Add your email so we can reply to you.';
+  if ($('#eEmail').textContent){ $('#fEmail').focus(); return; }
   $('#hCuisines').value = joinGroup('Cuisines', '#fCuisineOther');
   $('#hDietary').value = joinGroup('Dietary needs', '#fDietOther');
   $('#hFlavors').value = joinGroup('Cake flavors', '#fFlavorOther');
   $('#hDrinks').value = joinGroup('Drinks');
-  $('#hJuices').value = $('#fuJuices').hidden ? '' : joinGroup('Juices', '#fJuiceOther');
-  $('#hMocktails').value = $('#fuMocktails').hidden ? '' : joinGroup('Mocktails', '#fMocktailOther');
-  $('#hMini').value = $('#fuMini').hidden ? '' : joinGroup('Mini desserts');
   $('#hExtras').value = joinGroup('Extra touches', null, '; ');
-  $('#hSubject').value = `Celebration details from ${n}` + (occ ? ` (${occ})` : '');
+  $('#hReplyto').value = em;
+  const tag = occ ? ` (${occ})` : '';
+  $('#hSubject').value = `Celebration details from ${n}${tag}`;
   slots.forEach((s, i) => { s.disabled = !picked[i]; });
+  /* Snapshot of every answer as it would be sent now */
+  const now = {};
+  for (const [k, v] of new FormData(form).entries()){ if (!k.startsWith('_') && !(v instanceof File)) now[k] = String(v).trim(); }
+  const prev = readSent();
+  if (prev){
+    const keys = [...new Set([...Object.keys(prev), ...Object.keys(now)])].filter(k => k !== 'email' && k !== 'Name' && (prev[k] || '') !== (now[k] || ''));
+    if (prev.email !== now.email) keys.unshift('email');
+    if (!keys.length && !picked.length){
+      $('#sendNoteText').textContent = 'Nothing has changed since you last sent your details.';
+      return;
+    }
+    /* Send only what changed: switch off every answer, then add the changes */
+    const keep = new Set(['_subject','_honey','_replyto','attachment','attachment2','attachment3']);
+    const off = [...form.elements].filter(el => el.name && !keep.has(el.name) && !el.disabled);
+    off.forEach(el => { el.disabled = true; });
+    const added = [];
+    const add = (k, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i); added.push(i); };
+    add('Name', n); add('email', em);
+    add('Update', `${n} changed ${keys.length + (picked.length ? 1 : 0)} answer${keys.length + (picked.length ? 1 : 0) === 1 ? '' : 's'}. Only the changes are listed below.`);
+    keys.forEach(k => add(k === 'email' ? 'Email' : k, `Was: ${prev[k] || '(blank)'}\nNow: ${now[k] || '(blank)'}`));
+    if (picked.length) add('New photos', `${picked.length} new photo${picked.length === 1 ? '' : 's'} attached`);
+    $('#hSubject').value = `Update: celebration details from ${n}${tag}`;
+    undo = () => { added.forEach(i => i.remove()); off.forEach(el => { el.disabled = false; }); };
+  }
+  /* The thank-you page marks this send as delivered */
+  try { localStorage.setItem('ga-pending', JSON.stringify({ key: SENT, data: now })); } catch(_){}
   const btn = $('#sendBtn'); btn.disabled = true; btn.textContent = 'Sending...';
-  if (window.GA_PREVIEW){ window.GA_PREVIEW(e.target); return; }
-  try { localStorage.removeItem(KEY); } catch(_){}
-  e.target.submit();
+  if (window.GA_PREVIEW){ window.GA_PREVIEW(form); return; }
+  sendNow(form, now).catch(() => {
+    undo(); undo = () => {};
+    btn.disabled = false; btn.textContent = prev ? 'Send my updates' : 'Send my details';
+    $('#sendNoteText').textContent = 'We could not send your details just now. Your answers are saved on this phone, so please try again in a moment, or email reservations@gradizatelier.com.';
+  });
 });
+
+/* Answers go to the Gradiz Google Sheet, which emails Jasmine with any photos attached */
+const SEND_URL = 'https://script.google.com/macros/s/AKfycbzexYo4k2Fk90CZTv1ueIQOfG9m__K_WbUNIJd4s9t48wEZNHQj9xiH-tVExnw7x9oN/exec';
+const toBase64 = f => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = bad; r.readAsDataURL(f); });
+async function sendNow(f, now){
+  const fd = new FormData(f), fields = [];
+  for (const [k, v] of fd.entries()){ if (!k.startsWith('_') && !(v instanceof File) && String(v).trim() !== '') fields.push([k, String(v)]); }
+  const photos = [];
+  for (const file of picked) photos.push({ name: file.name, type: file.type || 'image/jpeg', data: await toBase64(file) });
+  const res = await fetch(SEND_URL, { method: 'POST', body: JSON.stringify({
+    subject: fd.get('_subject'), replyTo: fd.get('_replyto'), _honey: fd.get('_honey') || '', fields, photos }) });
+  const out = await res.json();
+  if (!out || !out.ok) throw new Error((out && out.error) || 'send failed');
+  try { localStorage.setItem(SENT, JSON.stringify(now)); localStorage.removeItem('ga-pending'); } catch(_){}
+  location.href = '/details-thanks.html';
+}
 }
 </script>
 </body>

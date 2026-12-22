@@ -14,7 +14,7 @@
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#FFFDF8,#FFFAF0 55%,#F3E9DC);color:var(--ink);
   font:1.0625rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased;padding:2rem 1.25rem}
 .card{max-width:520px;text-align:center}
-.mark{width:96px;margin:0 auto 1.6rem;display:block}
+.mark{width:96px;height:auto;margin:0 auto 1.6rem;display:block}
 .ring{width:64px;height:64px;margin:0 auto 1.25rem;border-radius:50%;border:1.5px solid #C9A27E;display:grid;place-items:center;color:#B9714F}
 h1{color:var(--brand-dark);font-family:var(--font-display);font-weight:600;letter-spacing:.03em;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0 0 .75rem}
 p{margin:0 0 1rem;color:var(--muted)}
@@ -35,5 +35,10 @@ p{margin:0 0 1rem;color:var(--muted)}
   <a class="btn" href="https://instagram.com/gradizatelier" rel="noopener">See our latest setups</a>
   <p class="foot">Questions in the meantime? <a href="mailto:reservations@gradizatelier.com">reservations@gradizatelier.com</a> &middot; <a href="tel:+13056061191">305-606-1191</a></p>
 </main>
+<script>
+/* Mark the answers just sent as delivered, so a later resend only carries the changes */
+try { const p = JSON.parse(localStorage.getItem('ga-pending') || 'null');
+  if (p && p.key) { localStorage.setItem(p.key, JSON.stringify(p.data)); localStorage.removeItem('ga-pending'); } } catch(_){}
+</script>
 </body>
 </html>
